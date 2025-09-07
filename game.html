@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Jogo da Forca</title>
+    <meta name="theme-color" content="#2d3748">
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E🎯%3C/text%3E%3C/svg%3E">
+    <link rel="stylesheet" href="game.css">
+</head>
+<body>
+    <div class="game-container">
+        <!-- Tela de seleção de níveis -->
+        <div id="levelSelection" class="level-selection">
+            <div class="game-header">
+                <a href="index.html" class="home-btn">
+                    <div class="home-icon">🏠</div>
+                </a>
+                <div class="game-title">Jogo da Forca</div>
+            </div>
+            
+            <div class="level-buttons">
+                <h2>Escolha o Nível</h2>
+                <button class="level-btn" data-level="easy">
+                    <div class="level-icon">😊</div>
+                    <div class="level-name">Fácil</div>
+                    <div class="level-desc">4-6 letras</div>
+                </button>
+                <button class="level-btn" data-level="medium">
+                    <div class="level-icon">😐</div>
+                    <div class="level-name">Médio</div>
+                    <div class="level-desc">7-9 letras</div>
+                </button>
+                <button class="level-btn" data-level="hard">
+                    <div class="level-icon">😤</div>
+                    <div class="level-name">Difícil</div>
+                    <div class="level-desc">10+ letras</div>
+                </button>
+            </div>
+        </div>
+
+        <!-- Header do jogo (oculto inicialmente) -->
+        <div id="gameHeader" class="game-header" style="display: none;">
+            <button class="back-btn" id="backToLevels">
+                <svg class="back-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M19 12H5M12 19L5 12L12 5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+            </button>
+            <div class="game-info">
+                <div class="current-level" id="currentLevel">Fácil</div>
+                <div class="timer-display">
+                    <span class="timer-icon">⏱️</span>
+                    <span id="gameTimer">00:00</span>
+                </div>
+                <div class="points-display points-mobile">
+                    <span class="points-icon">🎯</span>
+                    <span id="gamePoints">100</span>
+                </div>
+            </div>
+            <div class="points-display points-desktop">
+                <span class="points-icon">🎯</span>
+                <span id="gamePointsDesktop">100</span>
+            </div>
+        </div>
+
+        <!-- Área principal do jogo (oculta inicialmente) -->
+        <div id="gameArea" class="chalkboard-game" style="display: none;">
+            <!-- Área da forca -->
+            <div class="gallows-area">
+                <svg id="gallows" width="180" height="200" viewBox="0 0 180 200" xmlns="http://www.w3.org/2000/svg">
+                    <!-- Base da forca em giz branco -->
+                    <line x1="20" y1="180" x2="80" y2="180" stroke="white" stroke-width="4" class="gallows-part base"/>
+                    <line x1="50" y1="180" x2="50" y2="30" stroke="white" stroke-width="4" class="gallows-part pole"/>
+                    <line x1="50" y1="30" x2="120" y2="30" stroke="white" stroke-width="4" class="gallows-part top"/>
+                    <line x1="120" y1="30" x2="120" y2="50" stroke="white" stroke-width="3" class="gallows-part noose"/>
+                    
+                    <!-- Partes do boneco (inicialmente ocultas) -->
+                    <circle cx="120" cy="65" r="12" stroke="white" stroke-width="3" fill="none" class="hangman-part head" style="display: none;"/>
+                    <line x1="120" y1="77" x2="120" y2="130" stroke="white" stroke-width="3" class="hangman-part body" style="display: none;"/>
+                    <line x1="120" y1="95" x2="100" y2="115" stroke="white" stroke-width="3" class="hangman-part left-arm" style="display: none;"/>
+                    <line x1="120" y1="95" x2="140" y2="115" stroke="white" stroke-width="3" class="hangman-part right-arm" style="display: none;"/>
+                    <line x1="120" y1="130" x2="100" y2="155" stroke="white" stroke-width="3" class="hangman-part left-leg" style="display: none;"/>
+                    <line x1="120" y1="130" x2="140" y2="155" stroke="white" stroke-width="3" class="hangman-part right-leg" style="display: none;"/>
+                </svg>
+            </div>
+
+            <!-- Categoria da palavra -->
+            <div class="word-category">
+                <span id="categoryHint">Membro Da Família</span>
+            </div>
+
+            <!-- Área da palavra -->
+            <div class="word-container">
+                <div id="wordDisplay" class="word-display"></div>
+            </div>
+
+            <!-- Teclado alfabético -->
+            <div class="alphabet-keyboard" id="keyboard">
+                <div class="keyboard-row">
+                    <button class="key" data-letter="A">A</button>
+                    <button class="key" data-letter="B">B</button>
+                    <button class="key" data-letter="C">C</button>
+                    <button class="key" data-letter="D">D</button>
+                    <button class="key" data-letter="E">E</button>
+                    <button class="key" data-letter="F">F</button>
+                    <button class="key" data-letter="G">G</button>
+                </div>
+                <div class="keyboard-row">
+                    <button class="key" data-letter="H">H</button>
+                    <button class="key" data-letter="I">I</button>
+                    <button class="key" data-letter="J">J</button>
+                    <button class="key" data-letter="K">K</button>
+                    <button class="key" data-letter="L">L</button>
+                    <button class="key" data-letter="M">M</button>
+                    <button class="key" data-letter="N">N</button>
+                </div>
+                <div class="keyboard-row">
+                    <button class="key" data-letter="O">O</button>
+                    <button class="key" data-letter="P">P</button>
+                    <button class="key" data-letter="Q">Q</button>
+                    <button class="key" data-letter="R">R</button>
+                    <button class="key" data-letter="S">S</button>
+                    <button class="key" data-letter="T">T</button>
+                    <button class="key" data-letter="U">U</button>
+                </div>
+                <div class="keyboard-row">
+                    <button class="key" data-letter="V">V</button>
+                    <button class="key" data-letter="W">W</button>
+                    <button class="key" data-letter="X">X</button>
+                    <button class="key" data-letter="Y">Y</button>
+                    <button class="key" data-letter="Z">Z</button>
+                    <button class="key" data-letter="Ç">Ç</button>
+                </div>
+            </div>
+
+            <!-- Botões de dica -->
+            <div class="hint-buttons">
+                <button class="hint-btn" id="hintBtn1">
+                    <div class="hint-icon">🔍</div>
+                    <div class="hint-cost">🎯 -10</div>
+                </button>
+                <button class="hint-btn" id="hintBtn2">
+                    <div class="hint-icon">⏸️</div>
+                    <div class="hint-cost">Pausar</div>
+                </button>
+                <button class="hint-btn" id="hintBtn3">
+                    <div class="hint-icon">💡</div>
+                    <div class="hint-cost">🎯 -20</div>
+                </button>
+            </div>
+        </div>
+
+        <!-- Modal de aviso de pontos insuficientes -->
+        <div id="insufficientPointsModal" class="modal-overlay" style="display: none;">
+            <div class="modal-content warning-modal">
+                <span class="close-btn" id="warningCloseBtn">&times;</span>
+                <div class="warning-content">
+                    <div class="warning-icon">⚠️</div>
+                    <h2>Pontos Insuficientes!</h2>
+                    <p id="warningMessage">Você não tem pontos suficientes para usar esta dica.</p>
+                    <button class="btn btn-warning" id="warningOkBtn">Entendi</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Modal de fim de jogo -->
+        <div id="gameOverModal" class="modal-overlay" style="display: none;">
+            <div class="modal-content">
+                <span class="close-btn" id="gameOverCloseBtn">&times;</span>
+                <div id="gameOverContent">
+                    <h2 id="gameOverTitle">Fim de Jogo!</h2>
+                    <p id="gameOverMessage"></p>
+                    <p>A palavra era: <strong id="correctWord"></strong></p>
+                    <div class="game-stats">
+                        <p>Tempo: <span id="finalTime">00:00</span></p>
+                        <p>Pontuação: <span id="finalScore">0</span></p>
+                    </div>
+                    <button class="btn btn-primary" id="playAgainBtn">🎮 Jogar Novamente</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="game.js"></script>
+</body>
+</html>

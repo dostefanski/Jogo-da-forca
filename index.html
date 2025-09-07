@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Jogo da Forca</title>
+    <meta name="theme-color" content="#6366f1">
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E🎯%3C/text%3E%3C/svg%3E">
+    <link rel="stylesheet" href="home.css">
+</head>
+<body>
+    <div class="container">
+        <div class="chalkboard">
+            <!-- Clouds -->
+            <div class="cloud cloud1"></div>
+            <div class="cloud cloud2"></div>
+            <div class="cloud cloud3"></div>
+            
+            <!-- Hangman drawing -->
+            <div class="hangman-drawing">
+                <svg width="150" height="180" viewBox="0 0 150 180" xmlns="http://www.w3.org/2000/svg">
+                    <!-- Gallows -->
+                    <line x1="20" y1="160" x2="80" y2="160" stroke="white" stroke-width="4"/>
+                    <line x1="50" y1="160" x2="50" y2="30" stroke="white" stroke-width="4"/>
+                    <line x1="50" y1="30" x2="100" y2="30" stroke="white" stroke-width="4"/>
+                    <line x1="100" y1="30" x2="100" y2="50" stroke="white" stroke-width="3"/>
+                    
+                    <!-- Stick figure -->
+                    <circle cx="100" cy="60" r="10" stroke="white" stroke-width="3" fill="none"/>
+                    <line x1="100" y1="70" x2="100" y2="120" stroke="white" stroke-width="3"/>
+                    <line x1="100" y1="85" x2="80" y2="100" stroke="white" stroke-width="3"/>
+                    <line x1="100" y1="85" x2="120" y2="100" stroke="white" stroke-width="3"/>
+                    <line x1="100" y1="120" x2="80" y2="140" stroke="white" stroke-width="3"/>
+                    <line x1="100" y1="120" x2="120" y2="140" stroke="white" stroke-width="3"/>
+                </svg>
+            </div>
+            
+            <!-- Bird -->
+            <div class="bird">🐦</div>
+            
+            <!-- Game Title -->
+            <div class="game-title-chalk">
+                <h1>JOGO</h1>
+                <div class="underline"></div>
+                <h1>DA FORCA</h1>
+            </div>
+            
+            <!-- Play Button -->
+            <button class="level-button" id="playBtn">
+                Jogar
+            </button>
+            
+            <!-- How to Play Button (inside chalkboard) -->
+            <button class="how-to-play-small" id="howToPlayBtn">
+                Como Jogar
+            </button>
+        </div>
+    </div>
+
+    <!-- Modal Como Jogar -->
+    <div id="howToPlayModal" class="modal-overlay" style="display: none;">
+        <div class="modal-content">
+            <span class="close-btn">&times;</span>
+            <h2>Como Jogar ❓</h2>
+            <p>O objetivo é descobrir a palavra secreta antes que o boneco seja completamente desenhado!</p>
+            
+            <h3>Regras Básicas</h3>
+            <ul>
+                <li>Uma palavra secreta é escolhida aleatoriamente.</li>
+                <li>Você deve adivinhar a palavra letra por letra.</li>
+                <li>A cada letra errada, uma parte do boneco é desenhada na forca.</li>
+                <li>Você tem 6 tentativas antes de perder o jogo.</li>
+                <li>Ganhe descobrindo a palavra antes que o desenho seja completado!</li>
+            </ul>
+
+            <h3>Sistema de Pontuação</h3>
+            <ul>
+                <li><strong>Pontuação inicial:</strong> 100 pontos</li>
+                <li><strong>Letra correta:</strong> +5 pontos</li>
+                <li><strong>Letra errada:</strong> -2 pontos</li>
+                <li><strong>Palavra descoberta:</strong> +20 pontos</li>
+                <li><strong>Revelar letra:</strong> -10 pontos</li>
+                <li><strong>Remover letras erradas:</strong> -15 pontos</li>
+                <li><strong>Mostrar dica:</strong> -20 pontos</li>
+            </ul>
+
+            <h3>Dificuldades</h3>
+            <ul>
+                <li><strong>Fácil:</strong> Palavras simples e cotidianas - Ideal para iniciantes</li>
+                <li><strong>Médio:</strong> Palavras mais complexas - Desafio equilibrado</li>
+                <li><strong>Difícil:</strong> Palavras técnicas e especializadas - Para experts em vocabulário</li>
+            </ul>
+            
+            <p class="modal-tip"><strong>Dica:</strong> Comece com as vogais e consoantes mais comuns como R, S, T, N! 🎯✨</p>
+        </div>
+    </div>
+
+    <footer class="footer">
+        <p>
+            <img class="footer-logo" src="logo sem texto.png" alt="Logo">
+            Code by Stefanski
+        </p>
+    </footer>
+
+    <script src="home.js"></script>
+</body>
+</html>
